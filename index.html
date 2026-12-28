@@ -285,20 +285,6 @@ select.bare option { background: var(--bg); color: var(--ink); }
 .add-menu-list button small { display: block; font: 500 11px var(--font-ui); color: var(--ink-3); margin-top: 2px; }
 .add-menu-list hr { border: none; border-top: 1px solid var(--line); margin: 6px 8px; }
 
-/* Continue strip */
-.rail { margin-bottom: 26px; }
-.rail-label {
-  display: flex; align-items: center; gap: 12px;
-  font: 650 11px var(--font-ui); letter-spacing: .16em; text-transform: uppercase;
-  color: var(--ink-3); margin-bottom: 13px;
-}
-.rail-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.rail-track {
-  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(96px, 11vw, 128px);
-  gap: 13px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none;
-}
-.rail-track::-webkit-scrollbar { display: none; }
-
 /* ============================================================
    Shelf grid — responsive columns that actually fill the width
    ============================================================ */
@@ -788,52 +774,6 @@ body.hide-cursor, body.hide-cursor * { cursor: none !important; }
 .theme-pop button[data-t="sepia"] .swatch { background: linear-gradient(140deg, #f5ecD8, #e2d0a8); }
 
 /* ============================================================
-   First-run intro — smooth welcome that points the way
-   ============================================================ */
-.intro {
-  position: fixed; inset: 0; z-index: 220; display: grid; place-items: center; padding: 18px;
-  background: color-mix(in oklab, var(--bg) 52%, transparent);
-  backdrop-filter: blur(20px) saturate(1.1); -webkit-backdrop-filter: blur(20px) saturate(1.1);
-  opacity: 0; pointer-events: none; transition: opacity .55s var(--ease);
-}
-.intro.on { opacity: 1; pointer-events: auto; }
-.intro-card {
-  width: min(540px, 94vw); max-height: 92svh; overflow-y: auto; text-align: center;
-  padding: clamp(26px, 5vw, 42px); border-radius: 28px;
-  background: var(--surface-2); border: 1px solid var(--line-2); box-shadow: var(--shadow);
-  transform: translateY(30px) scale(.965); opacity: 0;
-  transition: transform .65s var(--spring), opacity .5s var(--ease);
-}
-.intro.on .intro-card { transform: none; opacity: 1; }
-.intro .halo2 {
-  width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 23px;
-  display: grid; place-items: center;
-  background: var(--accent-tint); border: 1px solid var(--line-2);
-  box-shadow: 0 20px 48px -24px var(--accent);
-  animation: float 6s ease-in-out infinite;
-}
-.intro .halo2 svg { width: 38px; height: 38px; stroke: var(--accent); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.intro h1 { font: 750 clamp(1.5rem, 4.5vw, 2rem) var(--font-ui); letter-spacing: -.03em; }
-.intro .lead { margin: 10px auto 0; max-width: 420px; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
-.intro-actions { display: grid; gap: 10px; margin-top: 24px; }
-.intro-opt {
-  display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 16px;
-  cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  text-align: left; opacity: 0;
-  transition: background var(--t-fast), border-color var(--t-fast);
-}
-.intro-opt:hover { background: var(--surface-2); border-color: var(--line-2); }
-.intro-opt:active { background: var(--accent-tint); }
-.intro.on .intro-opt { animation: intro-rise .6s var(--ease) both; }
-.intro.on .intro-opt:nth-child(1) { animation-delay: .18s; }
-.intro.on .intro-opt:nth-child(2) { animation-delay: .28s; }
-.intro.on .intro-opt:nth-child(3) { animation-delay: .38s; }
-@keyframes intro-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.intro-opt svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.intro-opt b { display: block; font: 650 13.5px var(--font-ui); letter-spacing: -.01em; }
-.intro-opt small { display: block; font: 500 11.5px var(--font-ui); color: var(--ink-3); margin-top: 2px; }
-
-/* ============================================================
    Gutenberg browser — modal catalog of free classics
    ============================================================ */
 .gut {
@@ -1049,12 +989,13 @@ body.hide-cursor .temp-chip { opacity: 0; pointer-events: none; }
   display: flex; align-items: center; gap: 6px;
   height: 34px; padding: 0 12px;
   border: none; border-radius: 9px;
-  background: transparent; color: var(--ink-2);
+  /* v0.1.8: full-strength ink so Look up / Copy never read as disabled */
+  background: transparent; color: var(--ink);
   font: 650 12.5px var(--font-ui); cursor: pointer;
   white-space: nowrap;
   transition: background var(--t-fast), color var(--t-fast);
 }
-.sel-pop button:hover { background: var(--surface); color: var(--ink); }
+.sel-pop button:hover { background: var(--accent-tint); color: var(--accent); }
 .sel-pop button.primary { color: var(--accent); }
 .sel-pop button svg { width: 15px; height: 15px; }
 
@@ -1443,7 +1384,6 @@ button, .book, .zone, .toc-item, .bm-go, .gut-row, .ap-swatch {
     grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
     gap: 14px 11px;
   }
-  .rail-track { grid-auto-columns: 92px; gap: 10px; }
   .meta .t { font-size: 12px; }
   .meta .s { font-size: 10px; gap: 4px; }
   .book .fmt-badge { font-size: 8.5px; padding: 4px 6px; top: 6px; left: 6px; }
@@ -1470,6 +1410,193 @@ button, .book, .zone, .toc-item, .bm-go, .gut-row, .ap-swatch {
   .r-top { padding-top: 6px; padding-bottom: 6px; }
   .r-bottom { padding-top: 6px; padding-bottom: calc(6px + var(--safe-b)); }
   .text-host { padding-top: 44px; padding-bottom: 52px; }
+}
+
+/* ============================================================
+   v0.1.8 — shell palette (tied ONLY to the theme preset, immune to
+   the reader's adjustable colors), Home page, Import page, Last read
+   ============================================================ */
+:root {
+  --shell-bg: #f4f4f2; --shell-ink: #1c1e24; --shell-ink-2: #6b6f7a; --shell-ink-3: #a2a6b0;
+  --shell-surface: rgba(255,255,255,.66); --shell-surface-2: rgba(255,255,255,.92);
+  --shell-line: rgba(24,26,32,.08); --shell-line-2: rgba(24,26,32,.16);
+  --shell-accent: #4f46e5; --shell-accent-ink: #ffffff; --shell-accent-tint: rgba(79,70,229,.10);
+}
+body.dark {
+  --shell-bg: #101014; --shell-ink: #eceef4; --shell-ink-2: #9aa0ae; --shell-ink-3: #5b616e;
+  --shell-surface: rgba(255,255,255,.05); --shell-surface-2: rgba(255,255,255,.10);
+  --shell-line: rgba(255,255,255,.09); --shell-line-2: rgba(255,255,255,.18);
+  --shell-accent: #8b93ff; --shell-accent-ink: #0d0e12; --shell-accent-tint: rgba(139,147,255,.13);
+}
+body.oled {
+  --shell-bg: #000000; --shell-ink: #f2f3f7; --shell-ink-2: #9aa0ae; --shell-ink-3: #54585f;
+  --shell-surface: rgba(255,255,255,.045); --shell-surface-2: rgba(255,255,255,.09);
+  --shell-line: rgba(255,255,255,.08); --shell-line-2: rgba(255,255,255,.16);
+  --shell-accent: #8b93ff; --shell-accent-ink: #000000; --shell-accent-tint: rgba(139,147,255,.12);
+}
+body.sepia {
+  --shell-bg: #f2ead7; --shell-ink: #3b2f1e; --shell-ink-2: #7a6a4e; --shell-ink-3: #a89877;
+  --shell-surface: rgba(255,251,238,.55); --shell-surface-2: rgba(255,250,236,.95);
+  --shell-line: rgba(92,66,30,.12); --shell-line-2: rgba(92,66,30,.26);
+  --shell-accent: #a0652c; --shell-accent-ink: #ffffff; --shell-accent-tint: rgba(160,101,44,.12);
+}
+/* home / library / import and their chrome use ONLY the shell palette —
+   the reader's custom colors (Appearance presets) can never leak into them */
+#lib-topbar, #library-view, #home-view, #import-view, #theme-pop, #sheet-lib {
+  --bg: var(--shell-bg); --ink: var(--shell-ink); --ink-2: var(--shell-ink-2); --ink-3: var(--shell-ink-3);
+  --surface: var(--shell-surface); --surface-2: var(--shell-surface-2);
+  --line: var(--shell-line); --line-2: var(--shell-line-2);
+  --accent: var(--shell-accent); --accent-ink: var(--shell-accent-ink); --accent-tint: var(--shell-accent-tint);
+}
+body:not(.reading) { background: var(--shell-bg); }
+body[data-view="home"] #lib-topbar .brand { opacity: 0; pointer-events: none; }
+
+/* ---------- HOME — startup page ---------- */
+.home-hero {
+  min-height: calc(100dvh - var(--page-h) - 190px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding-top: 4vh;
+}
+.hh-logo {
+  width: 96px; height: 96px; border-radius: 30px; display: grid; place-items: center;
+  background: var(--surface-2); border: 1px solid var(--line-2);
+  box-shadow: 0 26px 64px -30px var(--accent);
+}
+.hh-logo svg { width: 46px; height: 46px; overflow: visible; }
+.hh-logo path, .hh-logo circle {
+  stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.hh-word {
+  margin-top: 28px; display: flex; gap: .3em; justify-content: center;
+  font: 800 clamp(2rem, 7vw, 3.2rem)/1 var(--font-ui); letter-spacing: -.02em; color: var(--ink);
+}
+.hh-word span { display: inline-block; }
+.hh-lead { margin-top: 16px; max-width: 470px; color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
+
+/* one-time entrance choreography — plays on first open, then rests */
+body:not(.booted) .hh-logo { opacity: 0; animation: hh-pop .8s var(--spring) .12s forwards; }
+body:not(.booted) .hh-logo path { stroke-dasharray: 90; stroke-dashoffset: 90; animation: hh-draw 1.15s var(--ease) .3s forwards; }
+body:not(.booted) .hh-logo circle { opacity: 0; animation: hh-fade .45s var(--ease) 1.15s forwards; }
+body:not(.booted) .hh-word span { opacity: 0; transform: translateY(.45em); filter: blur(6px); animation: hh-rise .7s var(--ease) forwards; }
+body:not(.booted) .hh-word span:nth-child(1) { animation-delay: .5s; }
+body:not(.booted) .hh-word span:nth-child(2) { animation-delay: .57s; }
+body:not(.booted) .hh-word span:nth-child(3) { animation-delay: .64s; }
+body:not(.booted) .hh-word span:nth-child(4) { animation-delay: .71s; }
+body:not(.booted) .hh-word span:nth-child(5) { animation-delay: .78s; }
+body:not(.booted) .hh-lead { opacity: 0; transform: translateY(10px); animation: hh-rise .7s var(--ease) 1.05s forwards; }
+body:not(.booted) .hh-tile { opacity: 0; transform: translateY(16px); animation: hh-rise .65s var(--ease) forwards; }
+body:not(.booted) .hh-tiles .hh-tile:nth-child(1) { animation-delay: 1.2s; }
+body:not(.booted) .hh-tiles .hh-tile:nth-child(2) { animation-delay: 1.32s; }
+body:not(.booted) .hh-tiles .hh-tile:nth-child(3) { animation-delay: 1.44s; }
+@keyframes hh-pop { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
+@keyframes hh-draw { to { stroke-dashoffset: 0; } }
+@keyframes hh-fade { to { opacity: 1; } }
+@keyframes hh-rise { to { opacity: 1; transform: none; filter: none; } }
+
+.hh-tiles {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  max-width: 780px; margin: 40px auto 0; width: 100%;
+}
+.hh-tile {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  padding: 18px; border-radius: 18px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  transition: background var(--t-fast), border-color var(--t-fast), transform .3s var(--spring), box-shadow .3s;
+}
+.hh-tile:hover { background: var(--surface-2); border-color: var(--line-2); transform: translateY(-3px); box-shadow: 0 16px 36px -20px rgba(0,0,0,.45); }
+.hh-tile:active { transform: scale(.98); }
+.hh-tile svg { width: 21px; height: 21px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hh-tile b { display: block; font: 650 14.5px var(--font-ui); letter-spacing: -.01em; }
+.hh-tile small { display: block; margin-top: 3px; font: 500 11.5px var(--font-ui); color: var(--ink-3); }
+.hh-foot { margin-top: 26px; text-align: center; font: 550 11.5px var(--font-ui); color: var(--ink-3); }
+
+/* ---------- IMPORT page ---------- */
+.imp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.imp-card {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+  padding: 17px 18px; margin-bottom: 12px; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  cursor: pointer; font-family: var(--font-ui);
+  transition: background var(--t-fast), border-color var(--t-fast), transform .3s var(--spring), box-shadow .3s;
+}
+button.imp-card:hover, .imp-noclick:hover { background: var(--surface-2); border-color: var(--line-2); }
+button.imp-card:active { transform: scale(.99); }
+.imp-card > div { flex: 1; min-width: 0; }
+.imp-card b { display: block; font: 650 14.5px var(--font-ui); letter-spacing: -.01em; }
+.imp-card small { display: block; margin-top: 3px; font: 500 11.5px var(--font-ui); color: var(--ink-3); line-height: 1.5; }
+.imp-card > svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.imp-noclick { cursor: default; }
+.imp-card .chev {
+  margin-left: auto; flex: none;
+  font: 650 12px var(--font-ui); color: var(--accent);
+  background: var(--accent-tint); padding: 8px 14px; border-radius: 999px;
+}
+.imp-card .chev-i { margin-left: auto; width: 16px; height: 16px; stroke: var(--ink-3); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.imp-url-row { display: flex; gap: 8px; margin-left: auto; flex: none; width: min(46%, 360px); }
+.imp-url-row input {
+  flex: 1; min-width: 0; height: 38px; border-radius: 11px; padding: 0 12px;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink);
+  font: 500 12.5px var(--font-ui); outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.imp-url-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+.imp-url-row .chip { flex: none; }
+.imp-gap { margin-top: 22px; }
+.imp-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.imp-site {
+  display: flex; align-items: center; gap: 12px; padding: 15px 16px; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  text-decoration: none; transition: background var(--t-fast), border-color var(--t-fast), transform .3s var(--spring);
+}
+.imp-site:hover { background: var(--surface-2); border-color: var(--line-2); transform: translateY(-2px); }
+.imp-site b { display: block; font: 650 13.5px var(--font-ui); }
+.imp-site small { display: block; margin-top: 2px; font: 500 11px var(--font-ui); color: var(--ink-3); }
+.imp-site > div { flex: 1; min-width: 0; }
+.imp-site .ext { width: 15px; height: 15px; stroke: var(--ink-3); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.imp-note { margin-top: 16px; font: 500 11.5px/1.6 var(--font-ui); color: var(--ink-3); }
+
+/* ---------- last-read floating card ---------- */
+.lastread {
+  position: fixed; right: clamp(14px, 3vw, 30px); bottom: calc(16px + var(--safe-b)); z-index: 60;
+  width: 240px; padding: 10px; border-radius: 18px;
+  background: var(--surface-2); border: 1px solid var(--line-2);
+  box-shadow: 0 18px 44px -20px rgba(0,0,0,.45);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  animation: lr-in .5s var(--spring) both;
+}
+@keyframes lr-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+.lr-body { display: flex; gap: 11px; align-items: center; cursor: pointer; }
+.lr-body:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+.lr-cover {
+  width: 42px; aspect-ratio: 2/3; border-radius: 8px; overflow: hidden; flex: none;
+  background: hsl(var(--cover)); box-shadow: 0 4px 12px -6px rgba(0,0,0,.5);
+}
+.lr-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lr-cover .gen {
+  width: 100%; height: 100%; display: grid; place-items: center; padding: 4px;
+  text-align: center; font: 700 8px/1.25 var(--font-serif); color: #fff;
+  background: linear-gradient(165deg, hsl(var(--cover)), color-mix(in oklab, hsl(var(--cover)) 60%, #000 30%));
+}
+.lr-txt { flex: 1; min-width: 0; }
+.lr-txt b { display: block; font: 650 12.5px/1.3 var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lr-txt span { display: block; margin-top: 2px; font: 550 10.5px var(--font-ui); color: var(--ink-3); }
+.lr-txt i { display: block; margin-top: 6px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), #ff9a62); max-width: 100%; }
+.lr-x {
+  position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: var(--bg); color: var(--ink-2);
+  cursor: pointer; display: grid; place-items: center;
+  box-shadow: 0 4px 12px -6px rgba(0,0,0,.4);
+  transition: background var(--t-fast), color var(--t-fast), transform .25s var(--spring);
+}
+.lr-x:hover { color: var(--ink); background: var(--surface-2); transform: scale(1.08); }
+.lr-x svg { width: 11px; height: 11px; }
+
+@media (max-width: 760px) {
+  .hh-tiles { grid-template-columns: 1fr; }
+  .imp-sites { grid-template-columns: 1fr; }
+  .imp-card { flex-wrap: wrap; }
+  .imp-url-row { width: 100%; margin-left: 0; }
+  .lastread { right: 12px; bottom: calc(12px + var(--safe-b)); width: 208px; }
 }
 
 </style>
@@ -1547,10 +1674,6 @@ button, .book, .zone, .toc-item, .bm-go, .gut-row, .ap-swatch {
       </div>
     </div>
 
-    <section class="rail" id="rail" hidden>
-      <div class="rail-label">Continue</div>
-      <div class="rail-track" id="rail-track"></div>
-    </section>
 
     <div class="shelf" id="shelf"></div>
 
@@ -1572,6 +1695,99 @@ button, .book, .zone, .toc-item, .bm-go, .gut-row, .ap-swatch {
       </div>
       <p style="margin-top:18px; font-size:12px"><kbd>/</kbd> search · <kbd>←→</kbd> pages · <kbd>M</kbd> mode · <kbd>A</kbd> autoscroll</p>
     </div>
+
+    <!-- v0.1.8 floating last-read card -->
+    <aside class="lastread" id="lastread" hidden>
+      <button class="lr-x" id="lr-close" title="Hide last read" aria-label="Hide last read">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="lr-body" id="lr-body" role="button" tabindex="0" title="Resume reading"></div>
+    </aside>
+  </main>
+
+  <!-- ============ HOME — startup page (v0.1.8) ============ -->
+  <main class="page view" id="home-view">
+    <div class="home-hero">
+      <div class="hh-logo" aria-hidden="true">
+        <svg class="hh-mark" viewBox="0 0 32 32">
+          <path d="M16 10 C13.4 6.8 9.4 5.9 5 6.6 V24.4 C9.4 23.7 13.4 24.6 16 27.6"/>
+          <path d="M16 10 C18.6 6.8 22.6 5.9 27 6.6 V24.4 C22.6 23.7 18.6 24.6 16 27.6"/>
+          <circle cx="16" cy="5.8" r="1.6"/>
+        </svg>
+      </div>
+      <h1 class="hh-word" aria-label="Lumen"><span>L</span><span>U</span><span>M</span><span>E</span><span>N</span></h1>
+      <p class="hh-lead">Your quiet corner for reading — comics, books and PDFs stay on this device. Nothing is uploaded, ever.</p>
+    </div>
+    <div class="hh-tiles">
+      <button class="hh-tile" id="home-lib">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        <div><b>Library</b><small>Your shelf — pick up where you left off</small></div>
+      </button>
+      <button class="hh-tile" id="home-open">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <div><b>Open a file</b><small>Peek at any book — nothing is saved</small></div>
+      </button>
+      <button class="hh-tile" id="home-imp">
+        <svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <div><b>Import books</b><small>Files · Gutenberg · Open Library &amp; more</small></div>
+      </button>
+    </div>
+    <p class="hh-foot" id="home-foot"></p>
+  </main>
+
+  <!-- ============ IMPORT — dedicated page (v0.1.8) ============ -->
+  <main class="page view" id="import-view">
+    <div class="imp-head">
+      <button class="icon-btn" id="imp-back" title="Back to home" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div>
+        <h1 class="home-title">Import books</h1>
+        <div class="home-sub">From files or free catalogs — everything stays on this device</div>
+      </div>
+    </div>
+
+    <button class="imp-card" id="imp-files">
+      <svg viewBox="0 0 24 24"><path d="M12 16V6m0 0 4 4M12 6 8 10"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      <div><b>From files</b><small>CBZ · EPUB · PDF · MOBI · FB2 · DOCX · MD · TXT — a single file opens straight into the reader</small></div>
+      <span class="chev">Choose…</span>
+    </button>
+
+    <button class="imp-card" id="imp-gut">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M2 16l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <div><b>Project Gutenberg</b><small>70,000+ free classics — browse the built-in catalog</small></div>
+      <svg class="chev-i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <div class="imp-card imp-noclick">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <div><b>Paste a book link</b><small>Direct URL to an .epub / .pdf / .mobi file</small></div>
+      <div class="imp-url-row">
+        <input id="imp-url" type="url" placeholder="https://…/book.epub" autocomplete="off" spellcheck="false" aria-label="Book file URL">
+        <button class="chip primary" id="imp-fetch">Fetch</button>
+      </div>
+    </div>
+
+    <div class="ap-section imp-gap">Free catalog sites</div>
+    <div class="imp-sites">
+      <a class="imp-site" href="https://openlibrary.org/" target="_blank" rel="noopener">
+        <div><b>Open Library</b><small>openlibrary.org — millions of free &amp; borrowable books</small></div>
+        <svg class="ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+      </a>
+      <a class="imp-site" href="https://unglue.it/" target="_blank" rel="noopener">
+        <div><b>Unglue.it</b><small>unglue.it — community-funded free ebooks</small></div>
+        <svg class="ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+      </a>
+      <a class="imp-site" href="https://randombook.org/" target="_blank" rel="noopener">
+        <div><b>Random Book</b><small>randombook.org — roll the dice on something new</small></div>
+        <svg class="ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+      </a>
+      <a class="imp-site" href="https://articles.sk/" target="_blank" rel="noopener">
+        <div><b>Articles.sk</b><small>articles.sk — articles and reading material</small></div>
+        <svg class="ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+      </a>
+    </div>
+    <p class="imp-note">Catalog sites open in a new tab — download a book there, then drop the file anywhere on this page.</p>
   </main>
 
   <!-- ============ READER ============ -->
@@ -1881,35 +2097,6 @@ button, .book, .zone, .toc-item, .bm-go, .gut-row, .ap-swatch {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
       <h2>Drop to add</h2>
       <p>CBZ · EPUB · PDF · MOBI · FB2 · DOCX · MD · TXT</p>
-    </div>
-  </div>
-
-  <!-- first-run intro -->
-  <div class="intro" id="intro" role="dialog" aria-label="Welcome to Lumen">
-    <div class="intro-card">
-      <div class="halo2">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 10 C13.4 6.8 9.4 5.9 5 6.6 V24.4 C9.4 23.7 13.4 24.6 16 27.6"/>
-          <path d="M16 10 C18.6 6.8 22.6 5.9 27 6.6 V24.4 C22.6 23.7 18.6 24.6 16 27.6"/>
-          <circle cx="16" cy="5.8" r="1.6"/>
-        </svg>
-      </div>
-      <h1>Welcome to Lumen</h1>
-      <p class="lead">Your quiet corner for reading — comics, books and PDFs stay on this device. Nothing is uploaded, ever.</p>
-      <div class="intro-actions">
-        <button class="intro-opt" id="intro-lib">
-          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <div><b>Head to your library</b><small>Pick up whatever you were reading</small></div>
-        </button>
-        <button class="intro-opt" id="intro-add">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          <div><b>Add a book</b><small>CBZ · EPUB · PDF · MOBI · FB2 · DOCX · MD · TXT</small></div>
-        </button>
-        <button class="intro-opt" id="intro-gut">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          <div><b>Get a free book</b><small>Project Gutenberg — 70,000+ free ebooks</small></div>
-        </button>
-      </div>
     </div>
   </div>
 
@@ -2771,7 +2958,7 @@ const Chrome = {
   /* legacy alias: idle-based fade used by scroll handlers */
   arm() { this.fadeAway(2200); },
   _hovering() {
-    return [...document.querySelectorAll('.r-top:hover, .r-bottom:hover, .theme-pop:hover, .sheet.on, .r-scroll-ind.on:hover, .intro.on')].length > 0;
+    return [...document.querySelectorAll('.r-top:hover, .r-bottom:hover, .theme-pop:hover, .sheet.on, .r-scroll-ind.on:hover')].length > 0;
   },
   wake() {
     document.body.classList.remove('hide-cursor');
@@ -4448,6 +4635,9 @@ const Reader = {
       $id('sc-ind').classList.remove('on');
       $id('btn-scroll').classList.remove('has-ind');
     }
+    // v0.1.8: drop any open selection popup / dictionary panel with the book
+    try { window.SelPop?.hide(); } catch { }
+    try { window.DictPanel?.close(); } catch { }
     if (!this._temporary) {
       try { await this.saveProgress(); } catch { }
     }
@@ -4474,6 +4664,10 @@ const Reader = {
 function showView(name) {
   $id('library-view').classList.toggle('on', name === 'library');
   $id('reader-view').classList.toggle('on', name === 'reader');
+  $id('home-view')?.classList.toggle('on', name === 'home');
+  $id('import-view')?.classList.toggle('on', name === 'import');
+  document.body.classList.toggle('reading', name === 'reader');
+  document.body.dataset.view = name;
   State.view = name;
 }
 
@@ -4489,7 +4683,7 @@ const FORMATS = {
 const Importer = {
   extOf(n) { return (n.toLowerCase().match(/\.([a-z0-9]+)$/) || [])[1] || ''; },
 
-  async handleFiles(fileList) {
+  async handleFiles(fileList, opts = {}) {
     const files = [...fileList].filter((f) => FORMATS[this.extOf(f.name)]);
     if (!files.length) {
       toast('No supported files — try CBZ, EPUB, PDF, MOBI, FB2, DOCX, MD or TXT', { kind: 'err' });
@@ -4497,11 +4691,13 @@ const Importer = {
     }
     const total = files.length;
     let done = 0, added = 0;
+    const addedIds = [];
     this.bar(true);
     for (const f of files) {
       this.tick(done, total, f.name);
       try {
-        await this.addOne(f);
+        const book = await this.addOne(f);
+        if (book) addedIds.push(book.id);
         added++;
       } catch (e) {
         console.error(e);
@@ -4513,6 +4709,9 @@ const Importer = {
     await Library.refresh();
     if (added) Mobile?.persistStorage?.();
     if (added) toast(added === 1 ? `Added “${esc(files[0].name.replace(/\.[^.]+$/, ''))}”` : `Added ${added} books`);
+    // v0.1.8: a single-file import (Import page picker or a dropped file)
+    // opens straight into the reader
+    if (opts.openFirst && addedIds.length) Reader.open(addedIds[0]);
   },
 
   async addOne(f) {
@@ -4590,6 +4789,7 @@ const Importer = {
       await DB.tombs.del(tomb.id);
       toast(`Restored progress for “${esc(book.title)}” — ${Math.round(tomb.progress * 100)}%`, { kind: 'info', ms: 5000 });
     }
+    return book;
   },
 
   /** match a previous tombstone: same format + (title or size) */
@@ -4614,13 +4814,59 @@ const Importer = {
     $id('imp-label').textContent = total > 1 ? `${done + 1} / ${total}` : (name || '').slice(0, 22);
     $id('imp-fill').style.width = total ? `${(done / total) * 100}%` : '0%';
   },
+
+  /* v0.1.8 — import from a direct URL (Import page). Hosts that block
+     cross-origin reads fall back to a normal browser download. */
+  async fetchUrl() {
+    const url = ($id('imp-url')?.value || '').trim();
+    if (!/^https?:\/\/\S+\.\S+/i.test(url)) {
+      toast('Paste a direct link to a book file — e.g. https://…/book.epub', { kind: 'err' });
+      return;
+    }
+    const btn = $id('imp-fetch');
+    if (!btn || btn.dataset.busy) return;
+    btn.dataset.busy = '1';
+    btn.textContent = 'Fetching…';
+    try {
+      const res = await fetch(url, { mode: 'cors' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const blob = await res.blob();
+      let name = decodeURIComponent((url.split('#')[0].split('?')[0].split('/').pop() || 'book'));
+      const CT = {
+        'application/epub+zip': 'epub', 'application/pdf': 'pdf',
+        'application/x-mobipocket-ebook': 'mobi', 'text/plain': 'txt',
+        'text/markdown': 'md', 'text/x-markdown': 'md', 'application/zip': 'epub',
+      };
+      if (!/\.[a-z0-9]{2,5}$/i.test(name)) {
+        const ext = CT[(res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase()];
+        if (!ext) throw new Error('URL has no file extension');
+        name += '.' + ext;
+      }
+      const book = await this.addOne(new File([blob], name));
+      await Library.refresh();
+      $id('imp-url').value = '';
+      toast(`Added “${esc((book?.title || name).slice(0, 42))}”`, { ms: 2200 });
+      if (book) Reader.open(book.id);
+    } catch (err) {
+      console.info('direct fetch failed — falling back to download:', err?.message || err);
+      toast('This site blocks direct fetching — the file will download instead; then open it via “From files”', { kind: 'info', ms: 6500 });
+      const a = document.createElement('a');
+      a.href = url; a.download = ''; a.rel = 'noopener'; a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } finally {
+      delete btn.dataset.busy;
+      btn.textContent = 'Fetch';
+    }
+  },
 };
 
 /* ============================================================
    Library — state + rendering
    ============================================================ */
 const State = {
-  books: [], query: '', sort: 'recent', layout: 'grid', view: 'library',
+  books: [], query: '', sort: 'recent', layout: 'grid', view: 'home',
   defMode: 'paged', autohide: true,
 };
 
@@ -4652,33 +4898,47 @@ const Library = {
     $id('home-sub').textContent = State.books.length
       ? `${State.books.length} book${State.books.length > 1 ? 's' : ''} · stored in your browser`
       : 'Drop files anywhere to add them';
+    const foot = $id('home-foot');
+    if (foot) foot.textContent = State.books.length
+      ? `${State.books.length} book${State.books.length > 1 ? 's' : ''} on this device — nothing ever leaves it`
+      : 'Your shelf is empty — import a book to begin';
 
-    this.rail();
     this.shelf(list);
+    this.lastReadWidget();
     $id('empty').hidden = list.length > 0 || !!State.query;
     if (State.query && !list.length) {
       $id('shelf').innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:48px 0;color:var(--ink-2);font:600 14px var(--font-ui)">No matches for “${esc(State.query)}”</p>`;
     }
   },
 
-  rail() {
-    const reading = State.books.filter((b) => (b.progress ?? 0) > 0.01 && (b.progress ?? 0) < 0.98)
-      .sort((a, b) => (b.lastRead ?? 0) - (a.lastRead ?? 0)).slice(0, 12);
-    $id('rail').hidden = !reading.length;
-    const track = $id('rail-track');
-    track.innerHTML = '';
-    for (const b of reading) {
-      const pct = Math.round((b.progress ?? 0) * 100);
-      const card = document.createElement('div');
-      card.className = 'book';
-      card.dataset.p = pct;
-      card.innerHTML = this.coverHTML(b) + `<div class="meta"><div class="t">${esc(b.title)}</div></div>`;
-      card.tabIndex = 0;
-      card.setAttribute('role', 'button');
-      card.onclick = () => Reader.open(b.id);
-      card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); Reader.open(b.id); } };
-      track.appendChild(card);
-    }
+  /* v0.1.8 — floating "last read" card in the bottom-right corner of the
+     library. Click it to resume; the X hides it until a different book is
+     read (dismissal is remembered per book). */
+  _lrBook: null,
+
+  async lastReadWidget() {
+    const el = $id('lastread');
+    if (!el) return;
+    const last = State.books.filter((b) => b.lastRead)
+      .sort((a, b) => (b.lastRead ?? 0) - (a.lastRead ?? 0))[0] || null;
+    this._lrBook = last;
+    if (!last) { el.hidden = true; return; }
+    const d = await DB.kv.get('lrDismiss', null);
+    if (d && d.id === last.id && (d.ts ?? 0) >= (last.lastRead ?? 0)) { el.hidden = true; return; }
+    const pct = Math.round((last.progress ?? 0) * 100);
+    const art = last.thumb
+      ? `<img src="${getCoverUrl(last)}" alt="">`
+      : `<div class="gen">${esc(last.title.slice(0, 44))}</div>`;
+    $id('lr-body').innerHTML = `
+      <div class="lr-cover">${art}</div>
+      <div class="lr-txt"><b>${esc(last.title)}</b><span>Last read · ${pct}%</span><i style="width:${pct}%"></i></div>`;
+    el.hidden = false;
+  },
+
+  async dismissLastRead() {
+    const last = this._lrBook;
+    if (last) await DB.kv.set('lrDismiss', { id: last.id, ts: Date.now() });
+    $id('lastread').hidden = true;
   },
 
   shelf(list) {
@@ -4834,6 +5094,7 @@ addEventListener('pointerdown', (e) => {
   State.defMode = await DB.kv.get('defMode', 'paged');
   State.autohide = (await DB.kv.get('autohide', 'on')) === 'on';
   Chrome.autohide = State.autohide;
+  showView('home');
 
   /* home controls */
   $id('add-btn').onclick = () => {
@@ -4852,7 +5113,7 @@ addEventListener('pointerdown', (e) => {
     $id('layout-seg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
     Library.render();
   });
-  $id('brand').onclick = () => { if (State.view === 'reader') Reader.close(); };
+  $id('brand').onclick = () => { if (State.view === 'reader') Reader.close(); else showView('home'); };
   $id('theme-btn').onclick = () => toggleThemePop();
   $id('lib-settings-btn').onclick = () => { syncLibSheet(); openSheet('sheet-lib'); };
 
@@ -5139,13 +5400,13 @@ addEventListener('pointerdown', (e) => {
         return;
       }
       closeOverlays();
-      if ($id('intro').classList.contains('on')) { Intro.close(); return; }
       if ($id('gut').classList.contains('on')) { Gut.close(); return; }
+      if (State.view === 'import') { showView('home'); return; }
       if (State.view === 'reader' && !document.querySelector('.sheet.on')) Reader.close();
       return;
     }
     if (State.view !== 'reader') {
-      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
+      if (e.key === '/' && State.view === 'library' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
         e.preventDefault();
         $id('search').focus();
       }
@@ -5201,12 +5462,13 @@ addEventListener('pointerdown', (e) => {
     e.preventDefault();
     depth = 0; $id('drop-veil').classList.remove('on');
     const files = [...(e.dataTransfer?.files || [])];
-    if (files.length) Importer.handleFiles(files);
+    if (files.length) Importer.handleFiles(files, { openFirst: files.length === 1 && State.view !== 'reader' });
   });
 
   /* file input */
   $id('file-input').addEventListener('change', async (e) => {
-    if (e.target.files?.length) await Importer.handleFiles(e.target.files);
+    if (e.target.files?.length) await Importer.handleFiles(e.target.files, { openFirst: !!Importer._openNext && e.target.files.length === 1 });
+    Importer._openNext = false;
     e.target.value = '';
   });
 
@@ -5364,20 +5626,22 @@ addEventListener('pointerdown', (e) => {
   };
   $id('temp-keep').onclick = () => Temp.keep();
 
-  /* first-run intro — greet new users and point the way */
-  const Intro = {
-    async maybe() {
-      if (await DB.kv.get('introSeen', false)) return;
-      setTimeout(() => { if (State.view === 'library') $id('intro').classList.add('on'); }, 450);
-    },
-    async close() {
-      $id('intro').classList.remove('on');
-      await DB.kv.set('introSeen', true);
-    },
-  };
-  $id('intro-lib').onclick = () => Intro.close();
-  $id('intro-add').onclick = () => { Intro.close(); $id('file-input').click(); };
-  $id('intro-gut').onclick = () => { Intro.close(); Gut.open(); };
+  /* ============================================================
+     v0.1.8 — Home page tiles, Import page actions, last-read widget
+     (the old first-run intro popup is gone — the home page is the start)
+     ============================================================ */
+  $id('home-lib').onclick = () => showView('library');
+  $id('home-open').onclick = () => $id('temp-input').click();
+  $id('home-imp').onclick = () => showView('import');
+
+  $id('lr-body').onclick = () => { if (Library._lrBook) Reader.open(Library._lrBook.id); };
+  $id('lr-close').onclick = () => Library.dismissLastRead();
+
+  $id('imp-back').onclick = () => showView('home');
+  $id('imp-files').onclick = () => { Importer._openNext = true; $id('file-input').click(); };
+  $id('imp-gut').onclick = () => Gut.open();
+  $id('imp-fetch').onclick = () => Importer.fetchUrl();
+  $id('imp-url').addEventListener('keydown', (e) => { if (e.key === 'Enter') Importer.fetchUrl(); });
   /* ============================================================
      Appearance & Typography Studio (Google Fonts + custom colors)
      ============================================================ */
@@ -6335,6 +6599,15 @@ addEventListener('pointerdown', (e) => {
     },
     init() {
       addEventListener('popstate', () => {
+        // v0.1.8 fix: our OWN programmatic history.back() (release) must not
+        // cascade — the matching layer was already closed before the pop, so
+        // swallow the event and touch nothing. Previously this handler ran its
+        // layer-peel logic on every pop, which closed the whole reader when a
+        // popup/drawer was closed with its X button (or a ToC item jumped).
+        if (this._inPop) { this._inPop = false; return; }
+        // Hardware / browser back: peel exactly one open layer. Its history
+        // entry is already consumed, so closers must not release() again —
+        // _inPop stays set for the duration of the close.
         this._inPop = true;
         try {
           const dict = window.DictPanel;
@@ -6676,10 +6949,9 @@ addEventListener('pointerdown', (e) => {
   window.Mobile = Mobile;
   Mobile.init();
 
-  Intro.maybe();
-
   await Library.refresh();
-  console.info('Lumen v0.1.7 ready');
+  setTimeout(() => document.body.classList.add('booted'), 2200);
+  console.info('Lumen v0.1.8 ready');
 })();
 
 </script>
